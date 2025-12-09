@@ -1,0 +1,172 @@
+<?php
+    session_start();
+    include('assets/inc/config.php');
+    include('assets/inc/checklogin.php');
+    check_login();
+    $aid=$_SESSION['emp_id'];
+    if(isset($_POST['add_van']))
+    {
+
+            $name = $_POST['name'];
+            $route = $_POST['route'];
+            $current = $_POST['current'];
+            $destination = $_POST['destination'];
+            $time = $_POST['time'];
+            $number = $_POST['number'];
+            $fare = $_POST['fare'];
+            $passengers = $_POST['passengers'];
+            //sql querry to post the entered information
+            $query="insert into van (name, route, current, destination, time, number, fare, passengers) values(?,?,?,?,?,?,?,?)";
+            $stmt = $mysqli->prepare($query);
+            //bind this parameters
+            $rc=$stmt->bind_param('ssssssss', $name, $route, $current, $destination, $time, $number, $fare, $passengers);
+            $stmt->execute();
+                if($stmt)
+                {
+                    $succ = "Van Added";
+                }
+                else 
+                {
+                    $err = "Please Try Again Later";
+                }
+            }
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<?php include('assets/inc/head.php');?>
+
+  <body>
+    <div class="be-wrapper be-fixed-sidebar ">
+
+      <?php include('assets/inc/navbar.php');?>
+
+      <?php include('assets/inc/sidebar.php');?>
+
+      <div class="be-content mt-4">
+        <div class="page-head">
+          <h2 class="page-head-title">Add Van</h2>
+          <nav aria-label="breadcrumb" role="navigation">
+            <ol class="breadcrumb page-head-nav">
+              <li class="breadcrumb-item"><a href="pass-dashboard.php">Dashboard</a></li>
+              <li class="breadcrumb-item"><a href="#">Van</a></li>
+              <li class="breadcrumb-item active">Add Van</li>
+            </ol>
+          </nav>
+        </div>
+            <?php if(isset($succ)) {?>
+                                <!--This code for injecting an alert-->
+                <script>
+                            setTimeout(function () 
+                            { 
+                                swal("Success!","<?php echo $succ;?>!","success");
+                            },
+                                100);
+                </script>
+
+        <?php } ?>
+        <?php if(isset($err)) {?>
+        <!--This code for injecting an alert-->
+                <script>
+                            setTimeout(function () 
+                            { 
+                                swal("Failed!","<?php echo $err;?>!","Failed");
+                            },
+                                100);
+                </script>
+
+        <?php } ?>
+        <div class="main-content container-fluid">
+       <!--Van Details forms-->
+          <div class="row">
+            <div class="col-md-12">
+              <div class="card card-border-color card-border-color-success">
+                <div class="card-header card-header-divider">Add New Van<span class="card-subtitle"> Please Fill All Details</span></div>
+                <div class="card-body">
+                  <form method ="POST">
+                    <div class="form-group row">
+                      <label class="col-12 col-sm-3 col-form-label text-sm-right" for="inputText3"> Van Model</label>
+                      <div class="col-12 col-sm-8 col-lg-6">
+                        <input class="form-control" name="name" id="inputText3" type="text" placeholder="Enter Van Model" required>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-12 col-sm-3 col-form-label text-sm-right" for="inputText3"> Plate Number</label>
+                      <div class="col-12 col-sm-8 col-lg-6">
+                        <input class="form-control" name="number" id="inputText3" type="text" placeholder="Enter Plate Number" required>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-12 col-sm-3 col-form-label text-sm-right" for="inputText3">Train Route</label>
+                      <div class="col-12 col-sm-8 col-lg-6">
+                        <input class="form-control" name="route"  id="inputText3" type="text" placeholder="Format: [Source] - [Destination]" required>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-12 col-sm-3 col-form-label text-sm-right" for="inputText3">Departure</label>
+                      <div class="col-12 col-sm-8 col-lg-6">
+                        <input class="form-control" name="current"  id="inputText3" type="text" placeholder="Enter Source/Departure" required>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-12 col-sm-3 col-form-label text-sm-right" for="inputText3">Arrival</label>
+                      <div class="col-12 col-sm-8 col-lg-6">
+                        <input class="form-control" name="destination"  id="inputText3" type="text" placeholder="Enter Destination/Arrival" required>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-12 col-sm-3 col-form-label text-sm-right" for="inputText3">Departure Time</label>
+                      <div class="col-12 col-sm-8 col-lg-6">
+                        <input class="form-control" name="time" id="inputText3" type="text" placeholder="Enter Train's Departure Time" required>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-12 col-sm-3 col-form-label text-sm-right" for="inputText3">Number of passengers</label>
+                      <div class="col-12 col-sm-8 col-lg-6">
+                        <input class="form-control" name="passengers"  id="inputText3" type="text" placeholder="Enter Total Number of Passengers" required>
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-12 col-sm-3 col-form-label text-sm-right" for="inputText3">Van Fare</label>
+                      <div class="col-12 col-sm-8 col-lg-6">
+                        <input class="form-control" name="fare"  id="inputText3" type="text" placeholder="Php." required>
+                      </div>
+                    </div>
+                    
+                    <div class="col-sm-6">
+                        <p class="text-right">
+                          <input class="btn btn-space btn-success" value ="Add Van" name = "add_van" type="submit">
+                          <button class="btn btn-space btn-danger">Cancel</button>
+                        </p>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>    
+        </div>
+      </div>
+
+    </div>
+    <script src="assets/lib/jquery/jquery.min.js" type="text/javascript"></script>
+    <script src="assets/lib/perfect-scrollbar/js/perfect-scrollbar.min.js" type="text/javascript"></script>
+    <script src="assets/lib/bootstrap/dist/js/bootstrap.bundle.min.js" type="text/javascript"></script>
+    <script src="assets/js/app.js" type="text/javascript"></script>
+    <script src="assets/lib/jquery-ui/jquery-ui.min.js" type="text/javascript"></script>
+    <script src="assets/lib/jquery.nestable/jquery.nestable.js" type="text/javascript"></script>
+    <script src="assets/lib/moment.js/min/moment.min.js" type="text/javascript"></script>
+    <script src="assets/lib/datetimepicker/js/bootstrap-datetimepicker.min.js" type="text/javascript"></script>
+    <script src="assets/lib/select2/js/select2.min.js" type="text/javascript"></script>
+    <script src="assets/lib/select2/js/select2.full.min.js" type="text/javascript"></script>
+    <script src="assets/lib/bootstrap-slider/bootstrap-slider.min.js" type="text/javascript"></script>
+    <script src="assets/lib/bs-custom-file-input/bs-custom-file-input.js" type="text/javascript"></script>
+    <script type="text/javascript">
+      $(document).ready(function(){
+      	//-initialize the javascript
+      	App.init();
+      	App.formElements();
+      });
+    </script>
+  </body>
+
+</html>
